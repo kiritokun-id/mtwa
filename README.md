@@ -52,10 +52,10 @@ flowchart LR
 ## 🚀 Quick start
 
 ```bash
-git clone https://github.com/<your-user>/mtwa.git
-cd mtwa
+git clone this repo .git && cd mtwa
+cp .env.example .env        # optional: change port / app name / DB names
 nano .env                 # change the sample passwords (CHANGE_ME_...)
-sudo bash setup.sh        # creates folders, sets permissions, runs docker compose
+bash setup.sh               # generates random secrets, prepares folders, starts the stack
 ```
 
 Open **http://SERVER-IP:8080** and log in as **`admin`** with the `ADMIN_PASS` from `.env`. 🎉
