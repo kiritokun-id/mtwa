@@ -166,6 +166,11 @@ Logs: `nginx/logs`, `php/logs`, `mariadb/logs`. Schema upgrades run automaticall
 - [ ] 🔔 Notifications (email / Slack / Telegram)
 - [ ] 🌍 UI language toggle (EN/ID)
 
+### 📸 Screenshots
+![Dashboard MTWA](https://github.com/kiritokun-id/mtwa/blob/main/dashboard.bmp)
+![Role MTWA](https://github.com/kiritokun-id/mtwa/blob/main/role.bmp)
+![Sync MTWA](https://github.com/kiritokun-id/mtwa/blob/main/configure.bmp)
+
 ## 🤝 Contributing
 
 Issues and pull requests are welcome! 💜 Fork → feature branch → PR. Please describe the *why*, and test on a clean `docker compose up` and on an upgrade from the previous version.
