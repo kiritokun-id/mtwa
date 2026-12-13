@@ -166,6 +166,11 @@ Log: `nginx/logs`, `php/logs`, `mariadb/logs`. Upgrade skema berjalan otomatis s
 - [ ] 🔔 Notifikasi (email / Slack / Telegram)
 - [ ] 🌍 Pilihan bahasa UI (EN/ID)
 
+### 📸 Screenshots
+![Dashboard MTWA](https://github.com/kiritokun-id/mtwa/blob/main/dashboard.bmp)
+![Role MTWA](https://github.com/kiritokun-id/mtwa/blob/main/role.bmp)
+![Sync MTWA](https://github.com/kiritokun-id/mtwa/blob/main/configure.bmp)
+
 ## 🤝 Berkontribusi
 
 Issue dan pull request sangat diterima! 💜 Fork → branch fitur → PR. Jelaskan *alasannya*, dan uji pada `docker compose up` yang bersih serta pada upgrade dari versi sebelumnya.
