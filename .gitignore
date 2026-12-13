@@ -1,0 +1,10 @@
+# data & log runtime
+mariadb/data/*
+mariadb/logs/*
+php/logs/*
+nginx/logs/*
+!**/.gitkeep
+# berkas lokal / cadangan
+.env.local
+*.sql
+*.bak
