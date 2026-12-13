@@ -52,10 +52,10 @@ flowchart LR
 ## 🚀 Mulai cepat
 
 ```bash
-git clone https://github.com/<user-anda>/mtwa.git
-cd mtwa
-nano .env                 # ganti password contoh (CHANGE_ME_...)
-sudo bash setup.sh        # buat folder, atur permission, jalankan docker compose
+git clone this repo .git && cd mtwa
+cp .env.example .env        # optional: change port / app name / DB names
+nano .env                 # change the sample passwords (CHANGE_ME_...)
+bash setup.sh               # generates random secrets, prepares folders, starts the stack
 ```
 
 Buka **http://IP-SERVER:8080**, login sebagai **`admin`** dengan `ADMIN_PASS` dari `.env`. 🎉
