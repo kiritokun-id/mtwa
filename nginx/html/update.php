@@ -1,4 +1,4 @@
-<?php require 'inc.php';$me=need_perm('menu.update');$W=can('update.apply');
+<?php require 'inc.php';if(!dev_on()){http_response_code(404);exit('Not found');}$me=need_perm('menu.update');$W=can('update.apply');
 const ALLOW=['php','css','js','json','txt','md','html','png','jpg','jpeg','gif','svg','ico','webp','woff','woff2'];
 $ROOT=__DIR__;$BKD='/var/log/php/deploy-backups';$TMP='/var/log/php/update-tmp';$DL="\n-- <<MTWA-STMT>>\n";
 function zok($r){return (bool)preg_match('#^[A-Za-z0-9_\-./]+$#',$r)&&!preg_match('#(^|/)\.#',$r)&&in_array(strtolower(pathinfo($r,PATHINFO_EXTENSION)),ALLOW,true);}

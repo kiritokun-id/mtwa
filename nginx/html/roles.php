@@ -12,6 +12,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){chk();if(!$W)exit('Forbidden');$do=$_POS
  elseif($do==='save'){if(!$rl||$rl['name']==='admin')flash('Role ini tidak bisa diedit',false);
   else{$old=role_perms_of($id);$sub=array_map('strval',(array)($_POST['p']??[]));$new=[];
    foreach($ALL as $p)$new[$p]=can($p)?in_array($p,$sub,true):in_array($p,$old,true);
+   foreach($old as $p)if(!in_array($p,$ALL,true))$new[$p]=true;
    foreach(menus() as $m)if($m[4]&&$new[$m[4]])$new[$m[3]]=true;
    q("DELETE FROM role_perms WHERE role_id=?",[$id]);foreach($new as $p=>$on)if($on)q("INSERT INTO role_perms(role_id,perm) VALUES(?,?)",[$id,$p]);
    hist($me['id'],$me['username'],'ROLE_SAVE',"Ubah izin role {$rl['name']} (".count(array_filter($new)).' izin)');flash('Izin role disimpan. Berlaku pada request berikutnya.');header('Location: /roles.php?r='.$id);exit;}}

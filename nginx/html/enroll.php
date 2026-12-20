@@ -8,7 +8,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){chk();
   if($hit===null)flash('Kode salah. Pastikan jam ponsel akurat lalu coba lagi.',false);
   else{q("REPLACE INTO user_2fa(user_id,secret_enc,confirmed_at,last_step,fail_count,locked_until) VALUES(?,?,NOW(),?,0,NULL)",[$u['id'],enc($sec),$hit]);
    $codes=$_SESSION['codes']=tfa_codes($u['id']);unset($_SESSION['enr']);hist($u['id'],$u['username'],'TWOFA_ENABLE','Pendaftaran authenticator selesai');}}}
-$uri='otpauth://totp/'.rawurlencode('MTWA').':'.rawurlencode($u['username']).'?secret='.$sec.'&issuer='.rawurlencode('MTWA');
+$uri='otpauth://totp/'.rawurlencode(APP).':'.rawurlencode($u['username']).'?secret='.$sec.'&issuer='.rawurlencode(APP);
 head('Daftar 2FA');?>
 <h2>🔑 Verifikasi Dua Langkah</h2>
 <?php if($codes):?><p class="mut">2FA berhasil diaktifkan. <b>Simpan kode pemulihan ini sekarang</b>, tiap kode hanya bisa dipakai sekali dan tidak akan ditampilkan lagi.</p>

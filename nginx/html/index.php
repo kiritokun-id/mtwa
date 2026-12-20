@@ -16,9 +16,9 @@ if($_SERVER['REQUEST_METHOD']==='POST'){chk();
    else login_ok($r['id']);}
   else{$e='Username / password salah';hist($r['id']??null,mb_substr($un,0,50),'LOGIN_FAIL',myip(),(int)($r['org_id']??1));}}}
 $step2=!empty($_SESSION['pre']);
-?><!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login · MTWA</title><script src="/assets/theme.js?v=<?=@filemtime(__DIR__.'/assets/theme.js')?>"></script><link rel="stylesheet" href="/assets/style.css?v=<?=@filemtime(__DIR__.'/assets/style.css')?>"></head><body class="c"><div class="orb o1"></div><div class="orb o2"></div>
+?><!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login · <?=h(APP)?></title><script src="/assets/theme.js?v=<?=@filemtime(__DIR__.'/assets/theme.js')?>"></script><link rel="stylesheet" href="/assets/style.css?v=<?=@filemtime(__DIR__.'/assets/style.css')?>"></head><body class="c"><div class="orb o1"></div><div class="orb o2"></div>
 <button class="tgb fl" onclick="tg()" type="button" title="Dark / Light">◐</button>
-<form method="post" class="card login"><h1>◈ MTWA</h1><p class="mut" style="margin-top:-8px">Management Tools Whitelist Address</p>
+<form method="post" class="card login"><h1>◈ <?=h(APP)?></h1>
 <?php if($step2):?><p class="mut">🔑 Verifikasi dua langkah: masukkan kode 6 digit dari aplikasi authenticator.</p><?php else:?><p class="mut">Masuk untuk mengelola akses IP Anda</p><?php endif;?>
 <?php if($e)echo '<div class="msg er">'.h($e).'</div>';?><input type="hidden" name="t" value="<?=csrf()?>">
 <?php if($step2):?><input name="code" placeholder="Kode 6 digit / kode pemulihan" inputmode="numeric" autocomplete="one-time-code" required autofocus>
