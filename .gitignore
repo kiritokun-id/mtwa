@@ -1,10 +1,10 @@
-# data & log runtime
+# runtime data and logs
 mariadb/data/*
 mariadb/logs/*
 php/logs/*
 nginx/logs/*
 !**/.gitkeep
-# berkas lokal / cadangan
+# local / backup files
 .env.local
 *.sql
 *.bak

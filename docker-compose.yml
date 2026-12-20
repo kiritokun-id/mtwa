@@ -1,24 +1,9 @@
 name: mtwa
+
 services:
-  nginx:
-    image: nginx:alpine
-    ports: ["${HTTP_PORT:-8080}:80"]
-    volumes:
-      - ./nginx/html:/var/www/html
-      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-      - ./nginx/logs:/var/log/nginx
-    depends_on: [php]
-    restart: unless-stopped
-  php:
-    build: ./php
-    env_file: .env
-    volumes:
-      - ./nginx/html:/var/www/html
-      - ./php/logs:/var/log/php
-    depends_on: [mariadb]
-    restart: unless-stopped
   mariadb:
     image: mariadb:11
+    restart: unless-stopped
     environment:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS}
       MARIADB_DATABASE: ${DB_NAME}
@@ -28,6 +13,43 @@ services:
     volumes:
       - ./mariadb/data:/var/lib/mysql
       - ./mariadb/logs:/var/log/mysql
-      - ./mariadb/my.cnf:/etc/mysql/conf.d/mtwa.cnf:ro
       - ./mariadb/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./mariadb/my.cnf:/etc/mysql/conf.d/mtwa.cnf:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  php:
+    build: ./php
     restart: unless-stopped
+    environment:
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+      ADMIN_PASS: ${ADMIN_PASS}
+      APP_KEY: ${APP_KEY:-}
+      DEVELOPMENT: ${DEVELOPMENT:-DISABLE}
+      APP_NAME: ${APP_NAME:-Management Tools - Whitelist Address}
+      TZ: Asia/Jakarta
+    volumes:
+      - ./nginx/html:/var/www/html
+      - ./php/logs:/var/log/php
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    environment:
+      TZ: Asia/Jakarta
+    volumes:
+      - ./nginx/html:/var/www/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/logs:/var/log/nginx
+    depends_on:
+      - php
