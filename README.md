@@ -207,3 +207,9 @@ Issues and pull requests are welcome! 💜 Fork → feature branch → PR. Pleas
 ## 📄 License
 
 [MIT](LICENSE) — free to use, modify and share. If MTWA helps you, a ⭐ is much appreciated!
+
+### 📸 Screenshots
+![Dashboard MTWA](https://github.com/kiritokun-id/mtwa/blob/main/dashboard.bmp)
+![Role MTWA](https://github.com/kiritokun-id/mtwa/blob/main/role.bmp)
+![Sync MTWA](https://github.com/kiritokun-id/mtwa/blob/main/configure.bmp)
+
